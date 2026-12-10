@@ -15,15 +15,7 @@ export interface GateAccount {
  * X/Twitter post link and second account handle ready.
  */
 export const GATE_CONFIG = {
-  /**
-   * Paste your exact X/Twitter post URL here later, e.g.:
-   * 'https://x.com/itsawful911/status/1900000000000000000'
-   *
-   * When left empty (''), the gate validates that the visitor pasted a valid
-   * x.com or twitter.com post status URL so you can test the full unlock flow
-   * right away.
-   */
-  requiredPostUrl: '',
+  requiredPostUrl: 'https://x.com/Forhanix/status/2130957380603261067',
 
   /**
    * Two required accounts visitors must follow before unlocking the vault.
@@ -40,10 +32,10 @@ export const GATE_CONFIG = {
     },
     {
       id: 'account-2',
-      displayName: 'Backup / Partner Account',
-      handle: '@second_account',
-      url: 'https://x.com/second_account',
-      bio: 'Swap handle & URL in src/config/gateConfig.ts',
+      displayName: 'Forhanix',
+      handle: '@forhanix',
+      url: 'https://x.com/Forhanix',
+      bio: 'Follow @forhanix on X to unlock',
       verified: false,
     },
   ] as [GateAccount, GateAccount],

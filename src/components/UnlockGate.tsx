@@ -342,7 +342,7 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
                       if (!touched) setTouched(true);
                     }}
                     onBlur={() => setTouched(true)}
-                    placeholder="https://x.com/itsawful911/status/..."
+                    placeholder="https://x.com/Forhanix/status/..."
                     className="w-full bg-[#14171B] border-2 border-[#2C333D] rounded-[10px] pl-10 pr-4 py-2.5 font-mono-tech text-[13px] text-[#F4F5F7] placeholder:text-[#6B7482] focus:outline-none focus:border-[#F2A900] transition-colors"
                   />
                 </div>
