@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/sakugabutton.tsx","./src/components/sakugatoggle.tsx","./src/components/sitecard.tsx","./src/components/unlockgate.tsx","./src/config/gateconfig.ts","./src/data/videovault.ts","./src/lib/sakugafx.ts"],"version":"5.8.3"}
