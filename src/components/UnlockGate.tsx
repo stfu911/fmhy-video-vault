@@ -95,7 +95,7 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
               Site in One Vault
             </h1>
             <p className="text-[16px] leading-[1.6] text-[#A3ACB8] max-w-[46ch] mt-4">
-              {VAULT_STATS.totalSites} verified FMHY Video sites across {VAULT_STATS.totalCategories}{' '}
+              {VAULT_STATS.totalSites} verified streaming sites across {VAULT_STATS.totalCategories}{' '}
               categories — 4K movie aggregators, anime, live sports, downloads, Smart TV, and
               subtitle tools.
             </p>

@@ -32,11 +32,12 @@ export const GATE_CONFIG = {
     },
     {
       id: 'account-2',
-      displayName: 'Forhanix',
-      handle: '@forhanix',
+      displayName: 'Forha',
+      handle: '@Forhanix',
       url: 'https://x.com/Forhanix',
-      bio: 'Follow @forhanix on X to unlock',
-      verified: false,
+      avatar: '/forhanix-avatar.jpg',
+      bio: 'Follow @Forhanix on X to unlock',
+      verified: true,
     },
   ] as [GateAccount, GateAccount],
 

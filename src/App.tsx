@@ -104,7 +104,7 @@ export default function App() {
               STREAM VAULT
             </span>
             <span className="hidden sm:inline-block font-mono-tech text-[10.5px] font-bold uppercase tracking-[0.08em] px-2 py-0.5 rounded-[5px] bg-[#14171B] border border-[#272D36] text-[#A3ACB8]">
-              FMHY VIDEO
+              VIDEO INDEX
             </span>
           </div>
 
@@ -321,17 +321,7 @@ export default function App() {
       {/* Footer */}
       <footer className="border-t border-[#20252E] bg-[#0F1215]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-7 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono-tech text-[11.5px] text-[#8C95A2]">
-          <div>
-            Source directory:{' '}
-            <a
-              href="https://fmhy.net/video"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#D6DCE5] hover:text-[#F2A900] no-underline"
-            >
-              fmhy.net/video
-            </a>
-          </div>
+          <div>© 2026 Stream Vault · Curated Video Index</div>
           <div className="flex items-center gap-3 flex-wrap">
             <a
               href={creator.url}
