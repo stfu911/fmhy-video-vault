@@ -70,7 +70,6 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
       setTouched(true);
       return;
     }
-    // Let the Sakuga primary ドン! impact burst play visibly before transitioning into the vault
     window.setTimeout(() => {
       onUnlock();
     }, 480);
@@ -79,22 +78,22 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
   return (
     <div className="max-w-[1220px] mx-auto px-4 sm:px-7 pt-10 sm:pt-14 pb-16">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        {/* LEFT COLUMN: Editorial Headline + Locked Vault Preview */}
+        {/* LEFT COLUMN: Editorial Headline + Locked Vault Manifest */}
         <div className="lg:col-span-6 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[6px] bg-[#14171B] border border-[#272D36]">
-            <LockKey size={14} weight="bold" className="text-[#F2A900]" />
-            <span className="font-mono-tech text-[11px] font-bold uppercase tracking-[0.12em] text-[#F2A900]">
-              MEMBERS-ONLY VIDEO DIRECTORY
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111317] border border-[#22262E]">
+            <LockKey size={13} weight="bold" className="text-[#10B981]" />
+            <span className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.08em] text-[#CBD5E1]">
+              Members-Only Video Directory
             </span>
           </div>
 
           <div>
-            <h1 className="font-display text-[42px] sm:text-[54px] font-black tracking-[-0.04em] leading-[0.96] text-[#F4F5F7]">
+            <h1 className="font-display text-[40px] sm:text-[52px] font-bold tracking-[-0.035em] leading-[1.03] text-[#F8FAFC]">
               Every Free Streaming
               <br />
               Site in One Vault
             </h1>
-            <p className="text-[16px] leading-[1.6] text-[#A3ACB8] max-w-[46ch] mt-4">
+            <p className="text-[15.5px] leading-[1.65] text-[#94A3B8] max-w-[48ch] mt-4">
               {VAULT_STATS.totalSites} verified streaming sites across {VAULT_STATS.totalCategories}{' '}
               categories — 4K movie aggregators, anime, live sports, downloads, Smart TV, and
               subtitle tools.
@@ -102,44 +101,44 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
           </div>
 
           {/* 3-Metric Vault Teaser Strip */}
-          <div className="grid grid-cols-3 bg-[#14171B] border border-[#272D36] rounded-[12px] overflow-hidden divide-x divide-[#272D36]">
+          <div className="grid grid-cols-3 bg-[#111317] border border-[#20242C] rounded-[12px] overflow-hidden divide-x divide-[#20242C]">
             <div className="px-4 py-3.5">
-              <div className="font-display text-[26px] sm:text-[30px] font-black leading-none text-[#F4F5F7]">
+              <div className="font-display text-[26px] sm:text-[28px] font-bold tracking-[-0.02em] leading-none text-[#F8FAFC]">
                 {VAULT_STATS.totalSites}
               </div>
-              <div className="font-mono-tech text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#707986] mt-1.5">
+              <div className="font-mono-tech text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#64748B] mt-1.5">
                 Curated Sites
               </div>
             </div>
             <div className="px-4 py-3.5">
-              <div className="font-display text-[26px] sm:text-[30px] font-black leading-none text-[#F2A900]">
+              <div className="font-display text-[26px] sm:text-[28px] font-bold tracking-[-0.02em] leading-none text-[#10B981]">
                 {VAULT_STATS.superstarCount}
               </div>
-              <div className="font-mono-tech text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#C98A00] mt-1.5">
+              <div className="font-mono-tech text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#64748B] mt-1.5">
                 Superstars
               </div>
             </div>
             <div className="px-4 py-3.5">
-              <div className="font-display text-[26px] sm:text-[30px] font-black leading-none text-[#F4F5F7]">
+              <div className="font-display text-[26px] sm:text-[28px] font-bold tracking-[-0.02em] leading-none text-[#F8FAFC]">
                 {VAULT_STATS.totalCategories}
               </div>
-              <div className="font-mono-tech text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#707986] mt-1.5">
+              <div className="font-mono-tech text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#64748B] mt-1.5">
                 Categories
               </div>
             </div>
           </div>
 
           {/* Redacted Vault Manifest Preview */}
-          <div className="bg-[#14171B] border border-[#272D36] rounded-[14px] p-5">
-            <div className="flex items-center justify-between pb-3 mb-3.5 border-b border-dashed border-[#272D36]">
+          <div className="bg-[#111317] border border-[#20242C] rounded-[14px] p-5">
+            <div className="flex items-center justify-between pb-3 mb-3.5 border-b border-[#20242C]">
               <div className="flex items-center gap-2">
-                <FilmStrip size={16} weight="bold" className="text-[#F2A900]" />
-                <span className="font-mono-tech text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#F4F5F7]">
-                  LOCKED VAULT MANIFEST
+                <FilmStrip size={15} weight="bold" className="text-[#10B981]" />
+                <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.07em] text-[#E2E8F0]">
+                  Locked Vault Manifest
                 </span>
               </div>
-              <span className="font-mono-tech text-[10.5px] font-semibold uppercase text-[#707986]">
-                URLS REDACTED
+              <span className="font-mono-tech text-[10.5px] font-medium uppercase text-[#64748B]">
+                URLs Redacted
               </span>
             </div>
 
@@ -147,12 +146,12 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
               {CATEGORY_SUMMARIES.map((cat) => (
                 <div
                   key={cat.name}
-                  className="flex items-center justify-between px-3 py-2 rounded-[8px] bg-[#0C0E10] border border-[#20252D]"
+                  className="flex items-center justify-between px-3 py-2 rounded-[8px] bg-[#0B0D10] border border-[#1C2027]"
                 >
-                  <span className="text-[13px] font-semibold text-[#D6DCE5] truncate pr-2">
+                  <span className="text-[13px] font-medium text-[#CBD5E1] truncate pr-2">
                     {cat.name}
                   </span>
-                  <span className="font-mono-tech text-[11px] font-bold text-[#F2A900] shrink-0">
+                  <span className="font-mono-tech text-[11px] font-semibold text-[#10B981] shrink-0">
                     {cat.count}
                   </span>
                 </div>
@@ -163,23 +162,23 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
 
         {/* RIGHT COLUMN: 3-Step Unlock Gate Card */}
         <div className="lg:col-span-6">
-          <div className="bg-[#14171B] border-2 border-[#2C333D] rounded-[16px] p-5 sm:p-7 shadow-[8px_8px_0_#000000]">
+          <div className="bg-[#111317] border border-[#242933] rounded-[16px] p-5 sm:p-7 shadow-[0_18px_48px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.04)]">
             {/* Gate Header + Live Progress Bar */}
-            <div className="flex items-center justify-between gap-3 mb-3">
+            <div className="flex items-center justify-between gap-3 mb-3.5">
               <div>
-                <h2 className="font-display text-[24px] sm:text-[26px] font-black tracking-[-0.03em] leading-tight text-[#F4F5F7]">
+                <h2 className="font-display text-[22px] sm:text-[24px] font-bold tracking-[-0.025em] leading-tight text-[#F8FAFC]">
                   Complete 3 Steps to Unlock
                 </h2>
-                <p className="text-[13.5px] text-[#A3ACB8] mt-1">
+                <p className="text-[13.5px] text-[#94A3B8] mt-1">
                   Follow both accounts and paste the post link to open all {VAULT_STATS.totalSites}{' '}
                   links.
                 </p>
               </div>
               <span
-                className={`font-mono-tech text-[12px] font-bold px-3 py-1 rounded-[7px] border shrink-0 ${
+                className={`font-mono-tech text-[12px] font-semibold px-3 py-1 rounded-full border shrink-0 ${
                   readyToUnlock
-                    ? 'bg-[#F2A900] text-[#0C0E10] border-[#FFBA1A]'
-                    : 'bg-[#0C0E10] text-[#F2A900] border-[#2C333D]'
+                    ? 'bg-[#10B981]/15 text-[#34D399] border-[#10B981]/40'
+                    : 'bg-[#0B0D10] text-[#94A3B8] border-[#242933]'
                 }`}
               >
                 {completedSteps} / 3
@@ -191,16 +190,15 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
               {[1, 2, 3].map((step) => (
                 <div
                   key={step}
-                  className={`h-2 rounded-full transition-colors duration-300 ${
-                    completedSteps >= step ? 'bg-[#F2A900]' : 'bg-[#232831]'
+                  className={`h-1.5 rounded-full transition-colors duration-300 ${
+                    completedSteps >= step ? 'bg-[#10B981]' : 'bg-[#1F242D]'
                   }`}
                 />
               ))}
             </div>
 
             {/* Steps List */}
-            <div className="space-y-4">
-              {/* STEP 1 & STEP 2: Follow Both Accounts */}
+            <div className="space-y-3.5">
               {GATE_CONFIG.accounts.map((account, idx) => {
                 const isDone = !!followed[account.id];
                 const isVerifying = verifyingId === account.id;
@@ -209,17 +207,17 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
                     key={account.id}
                     className={`rounded-[12px] border p-4 transition-colors ${
                       isDone
-                        ? 'bg-[#171C17] border-[#F2A900]/55'
-                        : 'bg-[#0C0E10] border-[#272D36]'
+                        ? 'bg-[#0D1915] border-[#10B981]/45'
+                        : 'bg-[#0B0D10] border-[#20242C]'
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
                       <div className="flex items-center gap-3.5 min-w-0">
                         <span
-                          className={`font-mono-tech text-[11px] font-bold w-6 h-6 rounded-[6px] flex items-center justify-center shrink-0 ${
+                          className={`font-mono-tech text-[11px] font-semibold w-6 h-6 rounded-[6px] flex items-center justify-center shrink-0 ${
                             isDone
-                              ? 'bg-[#F2A900] text-[#0C0E10]'
-                              : 'bg-[#1B1F26] text-[#A3ACB8] border border-[#2C333D]'
+                              ? 'bg-[#10B981] text-[#041D15]'
+                              : 'bg-[#171A20] text-[#94A3B8] border border-[#282D38]'
                           }`}
                         >
                           {idx + 1}
@@ -231,29 +229,29 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
                             alt={account.displayName}
                             width={42}
                             height={42}
-                            className="w-[42px] h-[42px] rounded-full object-cover border-2 border-[#2C333D] shrink-0"
+                            className="w-[42px] h-[42px] rounded-full object-cover border border-[#303642] shrink-0"
                           />
                         ) : (
-                          <div className="w-[42px] h-[42px] rounded-full bg-[#1B1F26] border-2 border-[#2C333D] flex items-center justify-center text-[#F2A900] shrink-0">
+                          <div className="w-[42px] h-[42px] rounded-full bg-[#171A20] border border-[#303642] flex items-center justify-center text-[#10B981] shrink-0">
                             <UserPlus size={19} weight="bold" />
                           </div>
                         )}
 
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-display text-[15.5px] font-extrabold text-[#F4F5F7] truncate">
+                            <span className="font-display text-[15px] font-semibold text-[#F8FAFC] truncate">
                               {account.displayName}
                             </span>
                             {account.verified && (
                               <SealCheck
                                 size={15}
                                 weight="fill"
-                                className="text-[#F2A900] shrink-0"
+                                className="text-[#10B981] shrink-0"
                                 aria-label="Verified"
                               />
                             )}
                           </div>
-                          <div className="font-mono-tech text-[12px] font-semibold text-[#A3ACB8] truncate">
+                          <div className="font-mono-tech text-[12px] font-medium text-[#94A3B8] truncate">
                             {account.handle}
                           </div>
                         </div>
@@ -296,8 +294,8 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
               <div
                 className={`rounded-[12px] border p-4 transition-colors ${
                   postCheck.valid
-                    ? 'bg-[#171C17] border-[#F2A900]/55'
-                    : 'bg-[#0C0E10] border-[#272D36]'
+                    ? 'bg-[#0D1915] border-[#10B981]/45'
+                    : 'bg-[#0B0D10] border-[#20242C]'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3">
@@ -306,22 +304,22 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
                     className="flex items-center gap-2.5 cursor-pointer"
                   >
                     <span
-                      className={`font-mono-tech text-[11px] font-bold w-6 h-6 rounded-[6px] flex items-center justify-center shrink-0 ${
+                      className={`font-mono-tech text-[11px] font-semibold w-6 h-6 rounded-[6px] flex items-center justify-center shrink-0 ${
                         postCheck.valid
-                          ? 'bg-[#F2A900] text-[#0C0E10]'
-                          : 'bg-[#1B1F26] text-[#A3ACB8] border border-[#2C333D]'
+                          ? 'bg-[#10B981] text-[#041D15]'
+                          : 'bg-[#171A20] text-[#94A3B8] border border-[#282D38]'
                       }`}
                     >
                       3
                     </span>
-                    <span className="font-display text-[15px] font-extrabold text-[#F4F5F7]">
+                    <span className="font-display text-[15px] font-semibold text-[#F8FAFC]">
                       Paste the X Post Link
                     </span>
                   </label>
 
                   <div className="flex items-center gap-2">
                     {postCheck.valid && (
-                      <span className="inline-flex items-center gap-1 font-mono-tech text-[11px] font-bold text-[#F2A900]">
+                      <span className="inline-flex items-center gap-1 font-mono-tech text-[11px] font-semibold text-[#34D399]">
                         <CheckCircle size={14} weight="fill" />
                         <span>Verified</span>
                       </span>
@@ -348,7 +346,7 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
                   <LinkSimple
                     size={16}
                     weight="bold"
-                    className="absolute left-3.5 text-[#707986] pointer-events-none"
+                    className="absolute left-3.5 text-[#64748B] pointer-events-none"
                     aria-hidden="true"
                   />
                   <input
@@ -361,17 +359,17 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
                     }}
                     onBlur={() => setTouched(true)}
                     placeholder="https://x.com/Forhanix/status/..."
-                    className="w-full bg-[#14171B] border-2 border-[#2C333D] rounded-[10px] pl-10 pr-4 py-2.5 font-mono-tech text-[13px] text-[#F4F5F7] placeholder:text-[#6B7482] focus:outline-none focus:border-[#F2A900] transition-colors"
+                    className="w-full bg-[#111317] border border-[#282D38] rounded-[9px] pl-10 pr-4 py-2.5 font-mono-tech text-[13px] text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:border-[#10B981] transition-colors"
                   />
                 </div>
 
                 {touched && !postCheck.valid && postCheck.reason ? (
-                  <p className="flex items-center gap-1.5 text-[12px] font-medium text-[#FF6B57] mt-2 mb-0">
+                  <p className="flex items-center gap-1.5 text-[12px] font-medium text-[#F87171] mt-2 mb-0">
                     <WarningCircle size={14} weight="bold" className="shrink-0" />
                     <span>{postCheck.reason}</span>
                   </p>
                 ) : (
-                  <p className="text-[12px] text-[#8C95A2] mt-2 mb-0">
+                  <p className="text-[12px] text-[#94A3B8] mt-2 mb-0">
                     {GATE_CONFIG.requiredPostUrl
                       ? 'Click "Open Post" above, copy the post link, and paste it here.'
                       : 'Paste the X post URL (e.g. https://x.com/itsawful911/status/1234567890) to unlock.'}
@@ -387,13 +385,13 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
                 fullWidth
                 disabled={!readyToUnlock}
                 onClick={handleUnlockClick}
-                ariaLabel="Unlock all 183 streaming sites"
+                ariaLabel={`Unlock all ${VAULT_STATS.totalSites} streaming sites`}
               >
                 <span className="inline-flex items-center gap-2">
                   {readyToUnlock ? (
-                    <LockKeyOpen size={18} weight="bold" />
+                    <LockKeyOpen size={17} weight="bold" />
                   ) : (
-                    <LockKey size={18} weight="bold" />
+                    <LockKey size={17} weight="bold" />
                   )}
                   <span>
                     {readyToUnlock

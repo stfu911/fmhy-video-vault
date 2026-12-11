@@ -30,6 +30,7 @@ export const RAW_FMHY_VIDEO_CATEGORIES: RawCategoryBlock[] = [
       {
         subcategory: 'Stream Aggregators',
         sites: [
+          { name: 'Moviexo', url: 'https://moviexo.vercel.app/', starred: true, description: '4K / Movies & TV / Multi-Server / Fast UI / Superstar' },
           { name: 'Vumeto', url: 'https://vumeto.live/', starred: true, description: '4K / Dual Audio / External Subs / Ad-Toggle / Superstar' },
           { name: '7Movies', url: 'https://7movies.mn/', starred: true, description: '4K / Dual Audio / External Subs / Ad-Toggle / Mirrors / Discord / Telegram / Superstar' },
           { name: 'Catflix', url: 'https://catflix.mov/', starred: true, description: '4K / External Subs / Ad-Toggle / Discord / Superstar' },

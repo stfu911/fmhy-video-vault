@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  /* Dark Cinema Projection Vault Palette — Obsidian + Broadcast White + Cinema Signal Amber */
-  --obsidian: #0c0e10;
-  --chassis: #14171b;
-  --chassis-hi: #1b1f26;
-  --border: #272d36;
-  --border-hi: #3a424e;
-  --ink: #f4f5f7;
-  --silver: #a3acb8;
-  --muted: #707986;
-  --amber: #f2a900;
-  --amber-hi: #ffba1a;
-  --amber-deep: #c98a00;
-  --amber-ink: #0c0e10;
+  /* Studio Carbon & Precision Emerald Palette — ultra-clean, zero AI purple slop */
+  --obsidian: #090a0c;
+  --chassis: #111317;
+  --chassis-hi: #171a20;
+  --border: #20242c;
+  --border-hi: #303642;
+  --ink: #f8fafc;
+  --silver: #94a3b8;
+  --muted: #64748b;
+  --accent: #10b981;
+  --accent-hi: #34d399;
+  --accent-deep: #059669;
+  --accent-ink: #06281e;
 
-  --font-display: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --sk-r: 12px;
-  --sk-bw: 2px;
+  --sk-r: 10px;
+  --sk-bw: 1px;
 }
 
 * {
@@ -41,22 +41,12 @@ body {
   min-height: 100dvh;
   background-color: var(--obsidian);
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-  background-size: 36px 36px;
+    radial-gradient(ellipse 80% 50% at 50% -12%, rgba(255, 255, 255, 0.045), transparent 65%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
   color: var(--ink);
   overflow-x: hidden;
-}
-
-/* Subtle fixed cinema film grain */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 40;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .font-display {
@@ -77,7 +67,7 @@ canvas.sakuga-fx-overlay {
   z-index: 9999;
 }
 
-/* Sakuga Button System */
+/* Sakuga Button System — refined professional geometry */
 .sakuga-wrap {
   position: relative;
   display: inline-flex;
@@ -102,149 +92,151 @@ canvas.sakuga-fx-overlay {
   justify-content: center;
   gap: 8px;
   white-space: nowrap;
-  border: var(--sk-bw) solid var(--border-hi);
+  border: 1px solid var(--border-hi);
   border-radius: var(--sk-r);
   background: var(--chassis-hi);
   color: var(--ink);
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-style: italic;
-  letter-spacing: -0.015em;
-  line-height: 1.1;
-  box-shadow: 4px 5px 0 #000000;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   cursor: pointer;
   text-decoration: none;
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
   will-change: transform;
-  transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 140ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .sakuga-btn:focus-visible {
-  outline: 2.5px solid var(--amber);
-  outline-offset: 3px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .sakuga-btn:disabled {
-  opacity: 0.42;
+  opacity: 0.4;
   cursor: not-allowed;
   box-shadow: none;
 }
 
-/* Primary Signal Amber CTA (10.6:1 AAA dark ink on amber) */
+/* Primary Studio Pearl CTA (18.5:1 AAA contrast) */
 .sakuga-btn--primary {
-  padding: 14px 26px;
-  font-size: 16px;
-  background: var(--amber);
-  color: var(--amber-ink);
-  border-color: var(--amber-hi);
-  box-shadow: 5px 6px 0 #000000;
+  padding: 13px 24px;
+  font-size: 14.5px;
+  font-weight: 600;
+  background: #f8fafc;
+  color: #090a0c;
+  border-color: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
 }
 
 .sakuga-btn--primary:hover:not(:disabled) {
-  background: var(--amber-hi);
-  box-shadow: 5px 6px 0 rgba(242, 169, 0, 0.35);
+  background: #ffffff;
+  box-shadow: 0 8px 26px rgba(16, 185, 129, 0.22);
 }
 
-/* Secondary Obsidian/Graphite CTA */
+/* Secondary Slate CTA */
 .sakuga-btn--secondary {
-  padding: 12px 22px;
-  font-size: 14.5px;
+  padding: 11px 20px;
+  font-size: 14px;
   background: var(--chassis-hi);
   color: var(--ink);
   border-color: var(--border-hi);
-  box-shadow: 4px 5px 0 #000000;
 }
 
 .sakuga-btn--secondary:hover:not(:disabled) {
-  border-color: var(--amber);
-  color: var(--amber);
+  background: #1e222b;
+  border-color: #475569;
 }
 
 /* Compact Vault Card Actions */
 .sakuga-btn--compact {
-  padding: 7px 13px;
+  padding: 7px 12px;
   font-size: 12px;
-  font-style: normal;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.005em;
   border-radius: 8px;
-  background: #1b2028;
-  color: var(--ink);
-  border-color: #313844;
-  box-shadow: 2px 3px 0 #000000;
+  background: #171a20;
+  color: #e2e8f0;
+  border-color: #282d38;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 
 .sakuga-btn--compact:hover:not(:disabled) {
-  border-color: var(--amber);
-  color: var(--amber);
+  background: #1f242d;
+  border-color: #475569;
+  color: #ffffff;
 }
 
 .sakuga-btn--compact.is-active,
 .sakuga-btn--compact.is-active:hover:not(:disabled) {
-  background: var(--amber);
-  color: var(--amber-ink);
-  border-color: var(--amber-hi);
+  background: var(--accent);
+  color: #041d15;
+  border-color: var(--accent-hi);
 }
 
-/* Sakuga 190ms Impact Frame Inversion */
+/* Sakuga 180ms Impact Frame Inversion */
 .sakuga-btn.inv {
-  background: #ffffff !important;
-  color: #0c0e10 !important;
-  border-color: #ffffff !important;
+  background: var(--accent) !important;
+  color: #041d15 !important;
+  border-color: var(--accent-hi) !important;
   box-shadow: none !important;
 }
 
 /* Spring-driven completion checkmark */
 .sakuga-ok {
   display: inline-block;
-  width: calc(var(--ok, 0) * 18px);
-  height: 14px;
+  width: calc(var(--ok, 0) * 16px);
+  height: 13px;
   margin-left: calc(var(--ok, 0) * 2px);
   overflow: visible;
   fill: none;
   stroke: currentColor;
-  stroke-width: 4.2;
+  stroke-width: 3.6;
   stroke-linecap: round;
   stroke-linejoin: round;
   transform: scale(var(--ok, 0));
   flex-shrink: 0;
 }
 
-/* Vault Site Card */
+/* Refined Vault Site Card */
 .vault-card {
   background: var(--chassis);
-  border: 1.5px solid var(--border);
-  border-radius: 13px;
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.03);
   transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .vault-card:hover {
   transform: translateY(-2px);
+  background: #14171d;
   border-color: var(--border-hi);
-  box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.85);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .vault-card--superstar {
-  border-color: rgba(242, 169, 0, 0.45);
+  border-color: rgba(16, 185, 129, 0.35);
 }
 
 .vault-card--superstar:hover {
-  border-color: var(--amber);
+  border-color: rgba(16, 185, 129, 0.72);
 }
 
-/* Thin dark scrollbar for horizontal filter strip */
+/* Thin dark scrollbar */
 .dark-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #3a424e #0c0e10;
+  scrollbar-color: #303642 #090a0c;
 }
 
 .dark-scroll::-webkit-scrollbar {
@@ -252,11 +244,11 @@ canvas.sakuga-fx-overlay {
 }
 
 .dark-scroll::-webkit-scrollbar-track {
-  background: #0c0e10;
+  background: #090a0c;
 }
 
 .dark-scroll::-webkit-scrollbar-thumb {
-  background: #3a424e;
+  background: #303642;
   border-radius: 999px;
 }
 

@@ -181,7 +181,7 @@ export function SakugaToggle({
         ctx.fill(liq);
 
         if (sloshAmp > 0.7) {
-          ctx.strokeStyle = '#FFF5D6';
+          ctx.strokeStyle = '#D1FAE5';
           ctx.lineWidth = 2.4 * (sloshAmp / 7.5);
           ctx.beginPath();
           for (let i = 0; i <= steps; i++) {
@@ -293,7 +293,7 @@ export function SakugaToggle({
       ctx.restore();
 
       // Capsule outline
-      ctx.strokeStyle = mode === 'idle-on' || mode === 'to-on' ? '#FFCC4D' : '#535D6B';
+      ctx.strokeStyle = mode === 'idle-on' || mode === 'to-on' ? '#34D399' : '#475569';
       ctx.lineWidth = 2.8;
       ctx.stroke(cap);
 
@@ -359,7 +359,7 @@ export function SakugaToggle({
 
           ctx.fillStyle = PALETTE.accent;
           ctx.fill(crown);
-          ctx.strokeStyle = '#FFF5D6';
+          ctx.strokeStyle = '#D1FAE5';
           ctx.lineWidth = 1.6;
           ctx.stroke(crown);
         }
@@ -380,7 +380,7 @@ export function SakugaToggle({
           drop.quadraticCurveTo(-r * 0.5, -r, r * 0.5, -r * 0.85);
           drop.arc(r * 0.4, 0, r * 0.9, -1.4, 1.4);
           drop.quadraticCurveTo(-r * 0.5, r, -r * 2.4, 0);
-          ctx.fillStyle = dk < 0.5 ? '#FFF5D6' : PALETTE.accent;
+          ctx.fillStyle = dk < 0.5 ? '#D1FAE5' : PALETTE.accent;
           ctx.fill(drop);
           ctx.restore();
         }
@@ -492,7 +492,7 @@ export function SakugaToggle({
           aria-label={label}
           disabled={disabled}
           onClick={() => onChange(!checked)}
-          className="relative block w-full h-full rounded-full bg-transparent border-0 p-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F2A900]"
+          className="relative block w-full h-full rounded-full bg-transparent border-0 p-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10B981]"
         >
           <canvas
             ref={canvasRef}
@@ -510,11 +510,11 @@ export function SakugaToggle({
         </button>
       </span>
       <span className="flex flex-col leading-tight">
-        <span className="font-mono-tech text-[11.5px] font-bold uppercase tracking-[0.06em] text-[#F4F5F7]">
+        <span className="font-mono-tech text-[11.5px] font-semibold uppercase tracking-[0.05em] text-[#F8FAFC]">
           {label}
         </span>
         {caption && (
-          <span className="text-[11px] font-medium text-[#8C95A2] mt-0.5">{caption}</span>
+          <span className="text-[11px] font-medium text-[#94A3B8] mt-0.5">{caption}</span>
         )}
       </span>
     </label>

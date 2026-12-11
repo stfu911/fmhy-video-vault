@@ -51,33 +51,33 @@ export function SiteCard({ site }: SiteCardProps) {
     >
       <div>
         {/* Top Metadata Bar */}
-        <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#222730]">
-          <span className="font-mono-tech text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[#8C95A2] truncate">
+        <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#1D2129]">
+          <span className="font-mono-tech text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#94A3B8] truncate">
             {site.subcategory}
           </span>
 
           {site.superstar ? (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[5px] bg-[#F2A900] text-[#0C0E10] font-mono-tech text-[10px] font-bold uppercase tracking-[0.06em] shrink-0">
-              <Sparkle size={11} weight="fill" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#10B981]/15 text-[#34D399] border border-[#10B981]/35 font-mono-tech text-[10px] font-semibold uppercase tracking-[0.05em] shrink-0">
+              <Sparkle size={10} weight="fill" aria-hidden="true" />
               <span>Superstar</span>
             </span>
           ) : site.starred ? (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[5px] bg-[#1F242C] text-[#F2A900] border border-[#343C48] font-mono-tech text-[10px] font-bold uppercase tracking-[0.06em] shrink-0">
-              <Star size={10} weight="fill" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#171A20] text-[#CBD5E1] border border-[#282D38] font-mono-tech text-[10px] font-medium uppercase tracking-[0.05em] shrink-0">
+              <Star size={10} weight="fill" className="text-[#10B981]" aria-hidden="true" />
               <span>Starred</span>
             </span>
           ) : (
-            <span className="font-mono-tech text-[10px] font-semibold uppercase text-[#707986] shrink-0">
+            <span className="font-mono-tech text-[10px] font-medium uppercase text-[#64748B] shrink-0">
               Pick
             </span>
           )}
         </div>
 
         {/* Name & Domain */}
-        <h3 className="font-display text-[19px] font-extrabold tracking-[-0.02em] leading-snug text-[#F4F5F7]">
+        <h3 className="font-display text-[18px] font-semibold tracking-[-0.02em] leading-snug text-[#F8FAFC]">
           {site.name}
         </h3>
-        <p className="font-mono-tech text-[11.5px] font-medium text-[#7B8492] mt-0.5 truncate">
+        <p className="font-mono-tech text-[11.5px] font-normal text-[#64748B] mt-0.5 truncate">
           {site.domain}
         </p>
 
@@ -88,10 +88,10 @@ export function SiteCard({ site }: SiteCardProps) {
             return (
               <span
                 key={tag}
-                className={`font-mono-tech text-[10.5px] font-semibold px-2 py-0.5 rounded-[5px] border ${
+                className={`font-mono-tech text-[10.5px] font-medium px-2 py-0.5 rounded-[6px] border ${
                   isHi
-                    ? 'bg-[#262010] text-[#F2A900] border-[#F2A900]/40'
-                    : 'bg-[#0C0E10] text-[#B4BDC9] border-[#252B34]'
+                    ? 'bg-[#0D1E18] text-[#34D399] border-[#10B981]/30'
+                    : 'bg-[#0B0D10] text-[#94A3B8] border-[#1F242D]'
                 }`}
               >
                 {tag}
@@ -102,7 +102,7 @@ export function SiteCard({ site }: SiteCardProps) {
       </div>
 
       {/* Actions */}
-      <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#1E232B]">
+      <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#1A1E26]">
         <SakugaButton
           variant="compact"
           href={site.url}

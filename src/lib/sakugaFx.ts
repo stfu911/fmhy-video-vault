@@ -38,12 +38,12 @@ export class Spring {
 }
 
 export const PALETTE = {
-  fill: '#F4F5F7',
-  shade: '#3A424E',
-  line: '#0C0E10',
-  accent: '#F2A900',
-  ink: '#0C0E10',
-  sfx: ['#F2A900', '#0C0E10'] as const,
+  fill: '#F8FAFC',
+  shade: '#334155',
+  line: '#090A0C',
+  accent: '#10B981',
+  ink: '#090A0C',
+  sfx: ['#F8FAFC', '#090A0C'] as const,
 };
 
 interface Particle {
