@@ -300,7 +300,7 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
                     : 'bg-[#0C0E10] border-[#272D36]'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 mb-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3">
                   <label
                     htmlFor="post-link-input"
                     className="flex items-center gap-2.5 cursor-pointer"
@@ -318,12 +318,30 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
                       Paste the X Post Link
                     </span>
                   </label>
-                  {postCheck.valid && (
-                    <span className="inline-flex items-center gap-1 font-mono-tech text-[11px] font-bold text-[#F2A900]">
-                      <CheckCircle size={14} weight="fill" />
-                      <span>Verified</span>
-                    </span>
-                  )}
+
+                  <div className="flex items-center gap-2">
+                    {postCheck.valid && (
+                      <span className="inline-flex items-center gap-1 font-mono-tech text-[11px] font-bold text-[#F2A900]">
+                        <CheckCircle size={14} weight="fill" />
+                        <span>Verified</span>
+                      </span>
+                    )}
+                    {GATE_CONFIG.requiredPostUrl && (
+                      <SakugaButton
+                        variant="compact"
+                        href={GATE_CONFIG.requiredPostUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        isActive={!postCheck.valid}
+                        ariaLabel="Open the required X post to copy its link"
+                      >
+                        <span className="inline-flex items-center gap-1.5">
+                          <span>Open Post</span>
+                          <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
+                        </span>
+                      </SakugaButton>
+                    )}
+                  </div>
                 </div>
 
                 <div className="relative flex items-center">
@@ -355,7 +373,7 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
                 ) : (
                   <p className="text-[12px] text-[#8C95A2] mt-2 mb-0">
                     {GATE_CONFIG.requiredPostUrl
-                      ? 'Paste the exact X post link shared for this vault.'
+                      ? 'Click "Open Post" above, copy the post link, and paste it here.'
                       : 'Paste the X post URL (e.g. https://x.com/itsawful911/status/1234567890) to unlock.'}
                   </p>
                 )}
