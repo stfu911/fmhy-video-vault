@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   FilmSlate,
-  LockKey,
   MagnifyingGlass,
   SealCheck,
   X,
@@ -13,7 +12,6 @@ import {
   VAULT_STATS,
 } from './data/videoVault';
 import { setSakugaVfxEnabled } from './lib/sakugaFx';
-import { UnlockGate } from './components/UnlockGate';
 import { SiteCard } from './components/SiteCard';
 import { SakugaToggle } from './components/SakugaToggle';
 import { SakugaButton } from './components/SakugaButton';
@@ -21,14 +19,6 @@ import { SakugaButton } from './components/SakugaButton';
 type QuickTag = 'all' | '4k' | 'nopopup' | 'anime' | 'sports';
 
 export default function App() {
-  const [unlocked, setUnlocked] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem(GATE_CONFIG.storageKey) === 'true';
-    } catch {
-      return false;
-    }
-  });
-
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [superstarsOnly, setSuperstarsOnly] = useState(false);
   const [quickTag, setQuickTag] = useState<QuickTag>('all');
@@ -38,27 +28,6 @@ export default function App() {
   useEffect(() => {
     setSakugaVfxEnabled(vfxEnabled);
   }, [vfxEnabled]);
-
-  const handleUnlock = () => {
-    try {
-      localStorage.setItem(GATE_CONFIG.storageKey, 'true');
-    } catch {
-      // ignore storage errors
-    }
-    setUnlocked(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleRelock = () => {
-    try {
-      localStorage.removeItem(GATE_CONFIG.storageKey);
-      localStorage.removeItem(GATE_CONFIG.followStorageKey);
-    } catch {
-      // ignore
-    }
-    setUnlocked(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   const filteredSites = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -110,18 +79,6 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2.5">
-            {unlocked && (
-              <button
-                type="button"
-                onClick={handleRelock}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[8px] bg-[#111317] border border-[#242933] hover:border-[#475569] text-[#94A3B8] hover:text-[#F8FAFC] font-mono-tech text-[11px] font-medium cursor-pointer transition-colors"
-                title="Reset unlock state to preview the gate again"
-              >
-                <LockKey size={13} weight="bold" />
-                <span className="hidden sm:inline">Lock Gate</span>
-              </button>
-            )}
-
             <a
               href={creator.url}
               target="_blank"
@@ -147,11 +104,8 @@ export default function App() {
       </header>
 
       <main className="flex-1">
-        {!unlocked ? (
-          <UnlockGate onUnlock={handleUnlock} />
-        ) : (
-          <div className="max-w-[1280px] mx-auto px-4 sm:px-7 pt-9 sm:pt-12 pb-16">
-            {/* Unlocked Vault Header & Controls */}
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-7 pt-9 sm:pt-12 pb-16">
+            {/* Vault Header & Controls */}
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-7">
               <div>
                 <div className="flex items-baseline gap-3.5 flex-wrap">
@@ -163,7 +117,7 @@ export default function App() {
                   </span>
                 </div>
                 <p className="text-[14.5px] text-[#94A3B8] mt-2.5 max-w-[58ch]">
-                  Unlocked access to all {VAULT_STATS.totalSites} curated streaming, anime, live
+                  Direct access to all {VAULT_STATS.totalSites} curated streaming, anime, live
                   sports, download, Smart TV, and tracking resources.
                 </p>
               </div>
@@ -318,7 +272,6 @@ export default function App() {
               </div>
             )}
           </div>
-        )}
       </main>
 
       {/* Footer */}
