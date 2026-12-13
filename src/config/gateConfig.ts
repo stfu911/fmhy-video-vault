@@ -15,7 +15,7 @@ export interface GateAccount {
  * X/Twitter post link and second account handle ready.
  */
 export const GATE_CONFIG = {
-  requiredPostUrl: 'https://x.com/Forhanix/status/2130957380603261067',
+  requiredPostUrl: 'https://x.com/Forhanix/status/2132184719160992077',
 
   /**
    * Two required accounts visitors must follow before unlocking the vault.
